@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Web Terminal</title>
+  <!-- Load xterm.css from CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm/css/xterm.css" />
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #000;
+    }
+    #terminal {
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="terminal"></div>
+
+  <!-- Load xterm.js from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@xterm/xterm/lib/xterm.js"></script>
+  <script>
+    // Create terminal
+    const term = new Terminal();
+    term.open(document.getElementById('terminal'));
+
+    // Connect to backend WebSocket
+    const ws = new WebSocket("ws://" + location.host);
+    ws.onmessage = (event) => term.write(event.data);
+    term.onData(data => ws.send(data));
+  </script>
+</body>
+</html>
